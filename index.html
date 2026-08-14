@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <!-- 1. <head> tag add kiya -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub - Online Examination System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 2. Dark mode script head ke andar dala -->
+  <script>
+    // Dark mode check
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark')
+    }
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+</head> <!-- 3. </head> tag add kiya -->
+<body class="bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-white">
+
+  <!-- 1. Navigation Bar -->
+  <nav class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">ExamHub</h1>
+      <div class="hidden md:flex space-x-6 font-medium">
+        <a href="#" class="hover:text-indigo-600">Home</a>
+        <a href="#exams" class="hover:text-indigo-600">Exams</a>
+        <a href="#about" class="hover:text-indigo-600">About</a>
+        <a href="#contact" class="hover:text-indigo-600">Contact</a>
+      </div>
+      <div class="flex items-center space-x-3">
+        <!-- 4. Dark Mode Button add kiya -->
+        <button id="themeToggle" class="bg-gray-200 dark:bg-gray-700 p-2 rounded-lg">🌙</button>
+        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero / Banner Section -->
+  <section class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-20 px-4 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">Ace Your Exams Online</h2>
+    <p class="text-lg mb-6 max-w-2xl mx-auto">Practice with real-time quizzes, track your progress, and get instant results. Built for students, colleges, and institutes.</p>
+    <a href="quiz.html" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">Start Exam Now</a>
+  </section>
+
+  <!-- 3. Platform Introduction -->
+  <section id="about" class="max-w-7xl mx-auto px-4 py-12 text-center">
+    <h3 class="text-3xl font-bold mb-4">Why Choose ExamHub?</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-8">A modern platform to conduct and attempt exams from anywhere. Secure, fast, and mobile-friendly.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg">
+        <h4 class="font-bold text-xl mb-2">📝 Real-Time Quizzes</h4>
+        <p class="text-gray-600 dark:text-gray-400">MCQs with instant evaluation and timer</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg">
+        <h4 class="font-bold text-xl mb-2">📊 Instant Results</h4>
+        <p class="text-gray-600 dark:text-gray-400">See your score, correct and wrong answers immediately</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg">
+        <h4 class="font-bold text-xl mb-2">📱 Fully Responsive</h4>
+        <p class="text-gray-600 dark:text-gray-400">Works perfectly on mobile, tablet and desktop</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Available Exams / Quiz Listing Section -->
+  <section id="exams" class="bg-gray-100 dark:bg-gray-800 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h3 class="text-3xl font-bold mb-8 text-center">Available Exams</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Exam Card 1 -->
+        <div class="bg-white dark:bg-gray-700 rounded-xl shadow p-6 hover:shadow-xl">
+          <span class="bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 px-3 py-1 rounded-full text-sm">Web Development</span>
+          <h4 class="font-bold text-xl mt-3">HTML & CSS Quiz</h4>
+          <div class="text-sm text-gray-600 dark:text-gray-400 mt-2 space-y-1">
+            <p>⏱ Duration: 15 Minutes</p>
+            <p>❓ Questions: 20</p>
+            <p>📊 Level: Easy</p>
+          </div>
+          <button onclick="window.location.href='quiz.html'" class="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Start Exam</button>
+        </div>
+
+        <!-- Exam Card 2 -->
+        <div class="bg-white dark:bg-gray-700 rounded-xl shadow p-6 hover:shadow-xl">
+          <span class="bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 px-3 py-1 rounded-full text-sm">Programming</span>
+          <h4 class="font-bold text-xl mt-3">JavaScript Fundamentals</h4>
+          <div class="text-sm text-gray-600 dark:text-gray-400 mt-2 space-y-1">
+            <p>⏱ Duration: 30 Minutes</p>
+            <p>❓ Questions: 30</p>
+            <p>📊 Level: Medium</p>
+          </div>
+          <button onclick="window.location.href='quiz.html'" class="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Start Exam</button>
+        </div>
+
+        <!-- Exam Card 3 -->
+        <div class="bg-white dark:bg-gray-700 rounded-xl shadow p-6 hover:shadow-xl">
+          <span class="bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 px-3 py-1 rounded-full text-sm">General Knowledge</span>
+          <h4 class="font-bold text-xl mt-3">GK Challenge 2026</h4>
+          <div class="text-sm text-gray-600 dark:text-gray-400 mt-2 space-y-1">
+            <p>⏱ Duration: 10 Minutes</p>
+            <p>❓ Questions: 15</p>
+            <p>📊 Level: Hard</p>
+          </div>
+          <button onclick="window.location.href='quiz.html'" class="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Start Exam</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Footer -->
+  <footer id="contact" class="bg-gray-900 dark:bg-black text-white py-8 px-4">
+    <div class="max-w-7xl mx-auto grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+      <div>
+        <h4 class="font-bold text-lg mb-2">ExamHub</h4>
+        <p class="text-gray-400">Your digital examination platform</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+        <a href="#" class="block text-gray-400 hover:text-white">Home</a>
+        <a href="#exams" class="block text-gray-400 hover:text-white">Exams</a>
+        <a href="#about" class="block text-gray-400 hover:text-white">About</a>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-2">Contact</h4>
+        <p class="text-gray-400">support@examhub.com</p>
+        <p class="text-gray-400">Karachi, Pakistan</p>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 mt-6">© 2026 ExamHub. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 5. Dark Mode Toggle Script body ke end me -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+      themeToggle.innerText = theme === 'dark' ? '☀️' : '🌙';
+    });
+    themeToggle.innerText = localStorage.getItem('theme') === 'dark' ? '☀️' : '🌙';
+  </script>
+
+</body>
+</html>
